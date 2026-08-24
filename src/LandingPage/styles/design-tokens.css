@@ -1,0 +1,173 @@
+/* ============================================
+   DESIGN TOKENS - TradenceLab Landing Page
+
+   Font Stack:
+   - Riosark: Hero headlines (display font)
+   - Space Grotesk: Body text (content font)
+   - JetBrains Mono: Code / numbers / data (mono font)
+
+   Sources:
+   - Riosark: Local (public/riosark.otf)
+   - Space Grotesk: Google Fonts
+   - JetBrains Mono: Google Fonts
+   ============================================ */
+
+/* ---- Local font ---- */
+@font-face {
+  font-family: 'Riosark';
+  src: url('/riosark.otf') format('opentype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Colors ---- */
+  --lp-bg-primary: #0a0a0a;
+  --lp-bg-secondary: #111111;
+  --lp-bg-tertiary: #1a1a1a;
+
+  --lp-text-primary: #ffffff;
+  --lp-text-secondary: rgba(255, 255, 255, 0.6);
+  --lp-text-muted: rgba(255, 255, 255, 0.5);
+
+  --lp-accent: #ffb000;
+  --lp-accent-glow: rgba(255, 176, 0, 0.3);
+
+  --lp-border: rgba(255, 255, 255, 0.1);
+  --lp-border-strong: rgba(255, 255, 255, 0.2);
+
+  /* ---- Typography ---- */
+  --lp-font-display: 'Riosark', sans-serif;
+  --lp-font-body: 'Space Grotesk', sans-serif;
+  --lp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Text sizes (fluid scaling) */
+  --lp-text-xs: clamp(0.625rem, 1vw, 0.75rem);
+  --lp-text-sm: clamp(0.75rem, 1.2vw, 0.875rem);
+  --lp-text-base: clamp(0.875rem, 1.5vw, 1rem);
+  --lp-text-lg: clamp(1rem, 2vw, 1.25rem);
+  --lp-text-xl: clamp(1.25rem, 2.5vw, 1.5rem);
+  --lp-text-2xl: clamp(1.5rem, 3vw, 2rem);
+  --lp-text-3xl: clamp(2rem, 4vw, 2.5rem);
+  --lp-text-4xl: clamp(2.5rem, 5vw, 3rem);
+
+  /* ---- Spacing ---- */
+  --lp-section-padding: clamp(3rem, 10vh, 6rem);
+  --lp-container-padding: clamp(1rem, 4vw, 2rem);
+
+  /* ---- Z-index layers ---- */
+  --lp-z-base: 1;
+  --lp-z-content: 10;
+  --lp-z-overlay: 50;
+  --lp-z-modal: 100;
+
+  /* ---- Transitions ---- */
+  --lp-transition-fast: 150ms ease;
+  --lp-transition-base: 250ms ease;
+  --lp-transition-slow: 500ms ease;
+}
+
+/* ============================================
+   FONT UTILITY CLASSES
+
+   Usage:
+   - font-riosark: Hero headlines only
+   - font-space: Body text, paragraphs
+   - font-mono: Code, terminal elements
+   ============================================ */
+
+.font-riosark {
+  font-family: 'Riosark', sans-serif;
+}
+
+.font-space {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-terminal {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============================================
+   --color-* aliases (for transferred sections)
+   Maps the landing page project's --color-* tokens
+   to the existing --lp-* tokens.
+   ============================================ */
+:root {
+  --color-bg-primary: var(--lp-bg-primary);
+  --color-bg-secondary: var(--lp-bg-secondary);
+  --color-bg-tertiary: var(--lp-bg-tertiary);
+  --color-bg-card: #161616;
+
+  --color-text-primary: var(--lp-text-primary);
+  --color-text-secondary: var(--lp-text-secondary);
+  --color-text-muted: var(--lp-text-muted);
+
+  --color-accent: var(--lp-accent);
+  --color-accent-hover: #ffc233;
+  --color-accent-muted: var(--lp-accent-glow);
+  --color-accent-glow: rgba(255, 176, 0, 0.15);
+
+  --color-active: #96e800;
+  --color-active-glow: rgba(150, 232, 0, 0.4);
+
+  --color-border: var(--lp-border);
+  --color-border-strong: var(--lp-border-strong);
+  --color-border-accent: rgba(255, 176, 0, 0.3);
+
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  --font-display: var(--lp-font-display);
+  --font-body: var(--lp-font-body);
+  --font-mono: var(--lp-font-mono);
+
+  --text-xs: var(--lp-text-xs);
+  --text-sm: var(--lp-text-sm);
+  --text-base: var(--lp-text-base);
+  --text-lg: var(--lp-text-lg);
+  --text-xl: var(--lp-text-xl);
+  --text-2xl: var(--lp-text-2xl);
+  --text-3xl: var(--lp-text-3xl);
+  --text-4xl: var(--lp-text-4xl);
+
+  --section-padding: var(--lp-section-padding);
+  --container-padding: var(--lp-container-padding);
+
+  --z-base: var(--lp-z-base);
+  --z-content: var(--lp-z-content);
+  --z-overlay: var(--lp-z-overlay);
+  --z-modal: var(--lp-z-modal);
+
+  --transition-fast: var(--lp-transition-fast);
+  --transition-base: var(--lp-transition-base);
+  --transition-slow: var(--lp-transition-slow);
+}
+
+/* ============================================
+   FONT UTILITY CLASSES (superset)
+   ============================================ */
+
+.font-display {
+  font-family: var(--lp-font-display);
+}
+
+.font-body {
+  font-family: var(--lp-font-body);
+}
+
+/* ============================================
+   BACKGROUND PATTERNS
+   ============================================ */
+
+.lp-dot-bg {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dot-bg {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
